@@ -94,3 +94,29 @@ git mv _archive/2026-12-10/02.Java/2.Java总结/4.集合框架.md 02.Java/2.Java
 | `02.Java/2.Java总结/6.IO框架.md` | `1.基础/5.IO流.md` | IO 两个维度的分类总览（传输方式 / 操作对象）、字节缓冲流与 8KB 缓冲原理、打印流、转换流三步链、序列化（`serialVersionUID` / `transient` / 反序列化漏洞提醒）、关闭与 flush 原则 |
 
 > 目标文件原本只有 File/字节流/字符流/缓冲字符流/NIO，缺「缓冲流的原理」「转换流」「序列化」「关闭原则」四块，已补齐。
+
+---
+
+## 第七批（同日）：`03.SQL/` 从「按上课日期」重组为「按主题」
+
+原 `03.SQL/1.课程笔记/`（按天）+ `03.SQL/2.直播课/`（按场次）共 10 篇，重组为 7 个主题文件（每篇顶部有 `> 来源：…`）。
+**只搬不删**：10 篇原文全部 `git mv` 到本目录，可原样搬回。
+
+| 归档文件 | 并入目标 | 合并内容 |
+|---|---|---|
+| `0814_MYSQL与ORACLE的区别.md` | `06` 字段类型/引擎、`04` 常用函数差异、`01` 比较运算符与 LIKE、`02` 增删改查 | 字段类型对照、MyISAM→InnoDB、SUBSTR/NVL/CONCAT/日期函数的双边写法、`BETWEEN/IN/LIKE` 与 `INSTR/TRIM`、INSERT/UPDATE/DELETE/复制表 |
+| `0815_常用关键字,子查询.md` | `01` | 笛卡尔积、内连/外连/全连、五个聚合函数与 NULL、GROUP BY 时机、SQL 执行顺序、单行/多行/多列子查询、`NOT IN` 遇 NULL、FROM 子查询 |
+| `0816_两种分页,窗口函数.md` | `04` 分页与窗口、`01` 相关子查询/EXISTS/UNION | `LIMIT` 公式、`ROWID`/`ROWNUM`、三层分页、三种排名函数、相关子查询与 `EXISTS` |
+| `0817_约束,索引,触发器,存储过程,事务.md` | `02` 约束/视图/触发器/存储过程/范式、`00` 索引、`03` 事务 | 六种约束、`auto_increment`、触发器 OLD/NEW、MySQL 存储过程 `IN/OUT/INOUT`、视图、三大范式、索引与优化清单、`@@autocommit`、ACID、隔离级别 |
+| `0818_Oracle函数,自增,分级查询.md` | `04` Oracle 函数/分级查询、`02` SEQUENCE/GUID、`06` 差异清单 | `INITCAP/INSTR/MONTHS_BETWEEN/ADD_MONTHS/NEXT_DAY/LAST_DAY`、`TO_CHAR/TO_DATE`、`START WITH ... CONNECT BY`、序列参数与 `SYS_GUID()` |
+| `0821_PL块,游标,锁,异常.md` | `05` PL/游标/异常、`03` Oracle 锁 | 匿名块、`%type`/`%rowtype`、三种循环、隐式/显式/有参游标、`SYS_REFCURSOR`、`PRAGMA exception_init`、`FOR UPDATE`/`CURRENT OF` |
+| `SQL总结.md` | `01` 聚合与 CASE WHEN、`02` DROP/DELETE/TRUNCATE | `COUNT(DISTINCT)`、`MIN()` 不是「每组最小」的坑、`SUM(IF(...))`、UNION 三种用法、`CASE WHEN` 写法、次日留存率 |
+| `直播课/1.SQL重要性.md` | `01` 全景/ORM、`03` ACID 与隔离级别、`00` 索引与数据量级 | SQL 历史、Redis 缓存与雪崩、四种隔离级别细节、InnoDB 加锁行为、索引分类、ORM 对比 |
+| `直播课/2.SQL调优工具.md` | `00` 调优工具 | 观察工具、`EXPLAIN` 关键字、SQLAdvisor/SOAR |
+| `直播课/3.JOIN语句.md` | `01` JOIN 与笛卡尔积 | JOIN 五种、SKU 规格组合、`CROSS JOIN` |
+
+> 顺带处理：`1.课程笔记/0821_Oracle的PL` 是空目录（从未被 git 跟踪），随手删掉；`1.课程笔记/`、`2.直播课/` 在 `git mv` 后已空，一并删除。
+>
+> 校验：`03.SQL` 侧用脚本按「去空白 + 去列表编号 + 转小写」做子串比对 —— 10 篇原文共 **1011 行正文，未覆盖 0 行**，每篇首/中/尾抽查 3 行共 **30/30 命中**；三条既有事实修正（MySQL 8.0.16 起 CHECK 生效 / InnoDB 是 B+ 树聚簇索引 / 例题是 `min(sal)`）均在目标文件中保留。
+>
+> 回滚：`git mv _archive/2026-12-10/03.SQL/1.课程笔记/0815_常用关键字,子查询.md 03.SQL/` 这类单篇搬回即可（目录结构已不同，按需重建）。
