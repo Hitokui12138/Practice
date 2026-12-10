@@ -350,3 +350,65 @@ session存储在服务器上，不存在敏感信息泄漏的风险，安全性�
     %>
     </body>
     ```
+## 5. 三大域对象与 ServletContext（合并自 `4.Servlet复习/4.cookie与session.md`）
+
+| 域对象 | 生效范围 | 何时失效 |
+|---|---|---|
+| request | 一次请求内 | 请求结束（**转发有效，重定向失效**） |
+| session | 一次会话内 | session 销毁 / 超时（默认 30 分钟） |
+| servletContext | 整个应用 | 服务器关闭 |
+
+> 越大的域越要少存数据：`servletContext` 是全局的，服务器一般不重启，存多了就是内存泄漏。
+
+**ServletContext 的获取与用法**
+
+```java
+// 三种获取方式
+ServletContext ctx = req.getServletContext();
+ServletContext ctx2 = req.getSession().getServletContext();
+// 第三种：Servlet 内直接 getServletContext()
+
+// 常用方法
+ctx.getServerInfo();        // 服务器版本
+ctx.getRealPath("/");       // 项目在磁盘上的真实路径
+
+// 作为域对象（全局共享）
+ctx.setAttribute("name", "ABC");
+String name = (String) ctx.getAttribute("name");
+ctx.removeAttribute("name");
+```
+
+## 6. Response 常用方法与乱码处理（合并自 `4.Servlet复习/2.常用方法.md`）
+
+```java
+// 字符流：只能输出字符串
+PrintWriter writer = resp.getWriter();
+writer.write("Hello");
+
+// 字节流：可以输出一切二进制
+ServletOutputStream out = resp.getOutputStream();
+out.write("hi".getBytes());
+
+// ⚠️ 两个流不能同时用（resp 只有一个输出通道）
+```
+
+**乱码处理**（字符流输出中文必乱码，因为默认 ISO-8859-1）
+
+```java
+// 同时设置服务端与客户端编码（最常用）
+resp.setContentType("text/html;charset=UTF-8");
+
+// 等价的分开写法
+resp.setCharacterEncoding("UTF-8");
+resp.setHeader("content-type", "text/html;charset=UTF-8");
+```
+
+**重定向**：`resp.sendRedirect("s05")`
+
+| 对比项 | 请求转发 `forward` | 重定向 `sendRedirect` |
+|---|---|---|
+| 请求次数 | 1 次 | 2 次 |
+| 谁发起 | 服务端行为 | 客户端行为 |
+| 地址栏 | 不变 | 改变 |
+| request 域 | 共享 | 不共享 |
+| 目标范围 | 只能本站点内 | 可以跳任意站点 |

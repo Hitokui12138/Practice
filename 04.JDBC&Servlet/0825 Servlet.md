@@ -28,7 +28,49 @@
 - web.xml可以参考tomcat的conf下面的那个web.xml
 - 建项目时有个`Create a new local server`选项,复制一份配置文件,这样就不用每次都去tomcat改了
 - `Generate web.xml`
-### 2. Servlet
+### 2. Tomcat 目录结构（合并自 `4.Servlet复习/1.HTTP协议.md`）
+
+| 目录 | 作用 |
+|---|---|
+| `bin` | 启停脚本（`startup.sh` / `startup.bat`、`shutdown.*`） |
+| `conf` | 配置：`server.xml`（端口、编码、Connector）、`web.xml`（项目模板，可复制进项目） |
+| `lib` | 服务器自身用的 jar，不是项目的 jar |
+| `logs` | 日志 |
+| `temp` | 临时文件（上传中转），重启会清空 |
+| `webapps` | 部署的 Web 应用目录 |
+| `work` | JSP 编译后的 class 与源文件 |
+
+### 3. Servlet
+
+**工作流程（6 步）**
+
+1. 浏览器发请求，按 Host 找到 Tomcat
+2. 按请求行里的路径匹配 `web.xml` / `@WebServlet` 的映射，找到具体 Servlet
+3. 容器创建 Servlet 实例（只创建一次，之后复用）
+4. 调用 `service()`，同时创建并注入 `req` / `resp`
+5. 用 `req` 取参数，用 `resp` 写响应
+6. 容器把响应回给客户端
+
+**一次请求的详细流程（8 步）**
+
+1. 客户端发 HTTP 请求
+2. 容器接收
+3. 创建 `HttpServletRequest`，把请求信息封装进去
+4. 创建 `HttpServletResponse`
+5. 调用 `HttpServlet.service(req, resp)`
+6. `HttpServlet` 内部判断 GET/POST，转调 `doGet` / `doPost`
+7. 业务代码通过 `req` 取数据、通过 `resp` 输出
+8. 容器把响应结果回传客户端
+
+**三种实现方式**
+
+| 方式 | 说明 |
+|---|---|
+| 实现 `Servlet` 接口 | 最底层，要自己写 `init/service/destroy`，不推荐 |
+| 继承 `GenericServlet` | 抽象类，只需实现 `service()` |
+| 继承 `HttpServlet` | **推荐**，直接重写 `doGet` / `doPost` |
+
+> 为什么推荐继承 `HttpServlet` 并重写 `doGet/doPost`，而不是重写 `service()`：父类的 `service()` 已经做了「判断请求方式 → 分发到 doGet/doPost」「缓存协商（避免反复返回静态资源）」这些事，重写它等于把这些能力丢掉。
 1. Servlet的生命周期
     1.	实例化: 访问servlet的网址时实例化,仅一次
     2.  初始化: 实例化的同时初始化,仅一次

@@ -8,8 +8,70 @@
 	- 一览画面
 	- 增/删/改的实现
 ### 1.HTTP请求,响应消息的结构
+
+> 2026-12-10 补充（合并自 `4.Servlet复习/1.HTTP协议.md`）
+
+**请求报文**（F12 → Network 可看）
+
+```text
+请求行   GET /index.html HTTP/1.1      ← 方法 + 请求路径 + 协议版本
+请求头   Host: localhost:8080
+        Connection: keep-alive
+        User-Agent: Chrome/...
+        Accept: text/html, */*
+        Content-Type: application/x-www-form-urlencoded   ← POST 才有
+空行
+请求体   GET 没有请求体（数据跟在 URL 后）；POST 用 Form Data 传
+```
+
+**响应报文**
+
+```text
+状态行   HTTP/1.1 200 OK               ← 版本 + 状态码 + 说明
+响应头   Content-Type: text/html;charset=UTF-8
+        Content-Length / Set-Cookie / Location ...
+空行
+响应体   真正的 html / json 数据（Network 里的 Response / Preview 页签）
+```
+
+**URL 组成**：`http://host[:port]/[path][?query]`
+
+| 部分 | 说明 |
+|---|---|
+| 协议 | http / https |
+| host | 域名或 IP（域名最终要解析成 IP，IP 才能唯一定位主机） |
+| port | 默认 80 可省略；Tomcat 默认 8080 |
+| 路径 + 参数 | 资源路径与 `?k=v&k2=v2` |
+
 ### 2.telnet与浏览器的本质
 ### 3.读取与修改报文
+
+> 2026-12-10 补充（合并自 `4.Servlet复习/2.常用方法.md`）
+
+```java
+// 1. 完整 URL：http 开始，到 ? 结束
+req.getRequestURL().toString();
+// 2. 从项目名开始、? 结束的 URI
+req.getRequestURI();
+// 3. ? 后面的整串参数
+req.getQueryString();
+// 4. 请求方式 / 协议版本 / 项目名
+req.getMethod();  req.getProtocol();  req.getContextPath();
+
+// 5. 按名字取参数（永远是 String）
+String name = req.getParameter("uname");
+// 6. 复选框：一个名字对应多个值
+String[] hobbys = req.getParameterValues("hobby");
+```
+
+**中文乱码**
+
+| 场景 | 处理 |
+|---|---|
+| Tomcat 8+ 的 GET | 不会乱码 |
+| Tomcat 8 之前的 GET | `new String(req.getParameter("x").getBytes("ISO-8859-1"), "UTF-8")` |
+| POST（任何版本） | 在**取参数之前**调用 `req.setCharacterEncoding("UTF-8")` |
+
 - 看一下HttpMessageServlet的几个方法
 - 获取请求方式,请求地址等等
 ### 4.get与post的
@@ -351,3 +413,24 @@ public class DeptServlet extends BaseServlet{
 - req.getRequestURL(): `http://localhost/TestServlet/dept/add`
 - req.getRequestURI(): `/TestServlet/dept/add`
 - req.getServletPath(): `/dept`
+## 附录：HTTP 特点与常见消息头（合并自 `4.Servlet复习/1.HTTP协议.md`）
+
+### A. HTTP 的五个特点
+
+1. 支持 C/S 模式
+2. 协议简单：只需"方法 + 路径"，所以快
+3. 灵活：Content-Type 标记任意数据类型
+4. 无连接：早期一次连接只处理一个请求；HTTP/1.1 起支持 `keep-alive` 长连接
+5. 无状态：协议本身不记事务上下文，所以需要 Cookie/Session 来"记住"用户
+
+### B. 请求头里的实用字段
+
+- `Referer`：请求从哪个页面来 → 防盗链、来源统计、按顺序跳转校验
+- `User-Agent`：浏览器/系统信息，不想暴露可以在服务端改写
+- `Accept`：能接受的响应类型，`*/*` 表示不限
+
+### C. 响应头里的实用字段
+
+- `Location`：配合 3xx 做重定向（地址栏会变）
+- `refresh`：`Content="3;url=..."`，几秒后自动刷新或跳转
+- `Set-Cookie`：下发 Cookie

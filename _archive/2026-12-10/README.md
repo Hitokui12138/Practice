@@ -50,3 +50,47 @@ git mv _archive/2026-12-10/02.Java/2.Java总结/4.集合框架.md 02.Java/2.Java
 2. 合并「集合」这一篇 → 校验扩容 1.5 / 尾插 / TreeMap null
 3. 扫 `3.并发/bk/3.并发1.md` 是否含正式版没有的段落（AQS 内部结构、JMM），有则补进对应篇
 4. 两周后确认无遗漏，再 `git rm` 本目录
+
+---
+
+## 第二批（同日）：Servlet 复习笔记并入课程笔记
+
+| 归档文件 | 并入目标 | 合并内容 |
+|---|---|---|
+| `04.JDBC&Servlet/4.Servlet复习/1.HTTP协议.md` | `0828 GET&POST.md`、`0825 Servlet.md` | 请求/响应报文结构、URL 组成、HTTP 五特点、Referer/Location/refresh、Tomcat 目录、Servlet 工作流程（6/8 步）、三种实现方式 |
+| `04.JDBC&Servlet/4.Servlet复习/2.常用方法.md` | `0828 GET&POST.md`、`0830 Cookie&Session.md` | req 常用 API 与乱码处理、resp 字符流/字节流与乱码、转发 vs 重定向五维对照 |
+| `04.JDBC&Servlet/4.Servlet复习/4.cookie与session.md` | `0830 Cookie&Session.md` | 三大域对象对照、ServletContext 获取与用法 |
+
+> 目标文件均为「课程版」，复习版是它们的子集；`4.Servlet复习/` 目录现在只剩 `JDBC复习/23.JDBC入门.md`（与 0824 JDBC 篇的重复尚未处理）。
+
+---
+
+## 第三批（同日）：JDBC 复习笔记
+
+| 归档文件 | 并入目标 | 合并内容 |
+|---|---|---|
+| `04.JDBC&Servlet/4.Servlet复习/JDBC复习/23.JDBC入门.md` | `0824 JDBC.md` | JDBC 本质（接口+驱动）、八步流程、`DriverManager` 与静态块注册驱动、`executeQuery/executeUpdate`、关闭顺序、CallableStatement（IN/OUT 参数、`OracleTypes.CURSOR`）、补「为什么用 PreparedStatement（防注入）」「try-with-resources」 |
+
+> 顺带处理：`0824` 的 Tomcat 小节改为指向 `0825 Servlet.md`，避免两处重复维护；`4.Servlet复习/` 目录已空，已删除。
+
+## 第四批（同日）：MyBatis 复习笔记
+
+| 归档文件 | 并入目标 | 结论 |
+|---|---|---|
+| `05.SSM/复习/25.MYBAITS.md` | `0906 MyBaits.md` | 逐行比对：**30 行「未覆盖」全部是注释/标题措辞差异，知识点 100% 已在目标文件中**，因此只归档、未改动目标 |
+
+## 第五批（同日）：JavaSE 基础三篇
+
+| 归档文件 | 并入目标 | 合并内容 |
+|---|---|---|
+| `02.Java/2.Java总结/1.JavaSE基础.md` | `1.基础/1.概念.md` | JDK/JRE/JVM 关系、字节码与解释+JIT、OracleJDK vs OpenJDK、向上转型与运行时多态三条件、里氏替换、封装收益 |
+| `02.Java/2.Java总结/2.JavaSE基础.md` | 同上 | Object 的 11 个方法表、hashCode/equals 规则 |
+| `02.Java/2.Java总结/3.JavaSE基础.md` | 同上 | 基本/包装/String 六向转换表、数组↔List、`new String("abc")` 几个对象、StringBuilder 扩容、Date/SimpleDateFormat（含线程不安全提醒） |
+
+## 第六批（同日）：IO 框架笔记
+
+| 归档文件 | 并入目标 | 合并内容 |
+|---|---|---|
+| `02.Java/2.Java总结/6.IO框架.md` | `1.基础/5.IO流.md` | IO 两个维度的分类总览（传输方式 / 操作对象）、字节缓冲流与 8KB 缓冲原理、打印流、转换流三步链、序列化（`serialVersionUID` / `transient` / 反序列化漏洞提醒）、关闭与 flush 原则 |
+
+> 目标文件原本只有 File/字节流/字符流/缓冲字符流/NIO，缺「缓冲流的原理」「转换流」「序列化」「关闭原则」四块，已补齐。
