@@ -1,0 +1,94 @@
+services:
+# 1. nacos需要一个数据库来持久化数据
+  mysql:
+    image: mysql:8.4
+    container_name: sca-mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      # MySQL首次启动时自动执行 /docker-entrypoint-initdb.d/ 目录下的所有 .sql 文件
+      # 项目根目录的 mysql/init/init.sql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - sca-network
+
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: sca-nacos
+    ports:
+      # http://localhost:8848/nacos
+      - "8848:8848"
+      - "9848:9848"
+    environment:
+      # nacos默认是cluster启动,这里改成单机模式
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - sca-network
+
+  sentinel:
+    image: bladex/sentinel-dashboard:1.8.6
+    container_name: sca-sentinel
+    ports:
+      - "8077:8858"
+    environment:
+      JAVA_OPTS: "-Dserver.port=8080 -Dcsp.sentinel.dashboard.server=localhost:8080"
+    networks:
+      - sca-network
+
+  seata:
+    image: seataio/seata-server:1.8.0
+    container_name: sca-seata
+    ports:
+      - "7091:7091"
+      - "8091:8091"
+    volumes:
+      - ./seata/application.yml:/seata-server/resources/application.yml
+    depends_on:
+      nacos:
+        condition: service_started
+      mysql:
+        condition: service_healthy
+    networks:
+      - sca-network
+
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.2
+    container_name: sca-rocketmq-namesrv
+    ports:
+      - "9876:9876"
+    command: ["nameserver"]
+    networks:
+      - sca-network
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.3.2
+    container_name: sca-rocketmq-broker
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+    environment:
+      JAVA_OPT_EXT: "-Drocketmq.namesrv.addr=rocketmq-namesrv:9876 -Drocketmq.brokerIP1=127.0.0.1"
+    command: ["broker"]
+    depends_on:
+      - rocketmq-namesrv
+    networks:
+      - sca-network
+
+networks:
+  sca-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

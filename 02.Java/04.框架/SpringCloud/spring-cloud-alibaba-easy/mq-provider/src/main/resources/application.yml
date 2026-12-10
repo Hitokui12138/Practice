@@ -1,0 +1,21 @@
+server:
+  port: 8013
+spring:
+  application:
+    name: mq-provider
+
+  cloud:
+    stream:
+      bindings:
+        praise-out: #通道名称
+          destination: PRAISE_TOPIC
+          content-type: application/json
+    rocketmq:
+      binder:
+        name-server: 127.0.0.1:9876
+      bindings:
+        praise-out:
+          producer:
+            group: test
+
+

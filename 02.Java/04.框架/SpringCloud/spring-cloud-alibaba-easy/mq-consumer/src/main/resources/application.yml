@@ -1,0 +1,23 @@
+server:
+  port: 8014
+spring:
+  application:
+    name: mq-consumer
+
+  cloud:
+    stream:
+      function: consumer #在listener哪里
+      bindings:
+        consumer-in-0:
+          destination: PRAISE_TOPIC
+          content-type: application/json
+          group: praise-consumer-group-PRAISE_TOPIC
+    rocketmq:
+      binder:
+        name-server: 127.0.0.1:9876
+      bindings:
+        consumer-in-0:
+          consumer:
+            pull-interval: 4000
+            pull-batch-size: 4
+

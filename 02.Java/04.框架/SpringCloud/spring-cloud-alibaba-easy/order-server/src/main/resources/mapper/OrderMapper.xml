@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zjljr.order.mapper.OrderMapper">
+
+    <insert id="insert" parameterType="com.zjljr.common.entity.order.Order"
+            useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_tbl (product_id, total_amount)
+        VALUES (#{productId}, #{totalAmount})
+    </insert>
+
+</mapper>

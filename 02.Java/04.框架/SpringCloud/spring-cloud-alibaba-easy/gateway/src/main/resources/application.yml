@@ -1,0 +1,28 @@
+server:
+  port: 8012
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+#        namespace: dev  # 使用真实的命名空间ID
+#        group: dev
+      config:
+        server-addr: 127.0.0.1:8848
+#        namespace: dev  # 使用相同的命名空间ID
+#        group: dev
+    gateway:
+      routes:
+        - id: order-server
+          uri: lb://order-server
+          predicates:
+            - Path=/order/**
+  config:
+    import:
+      - optional:nacos:gateway.yaml
+
+
+

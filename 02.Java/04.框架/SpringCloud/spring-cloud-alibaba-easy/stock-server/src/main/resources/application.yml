@@ -1,0 +1,47 @@
+server:
+  port: 8011
+
+spring:
+  application:
+    name: stock-server
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/stock2.3.2?characterEncoding=utf-8&useSSL=false&timeZone=Asia/Shanghai
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    type: com.alibaba.druid.pool.DruidDataSource
+  # 初始化数据库
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:sql/schema.sql
+      data-locations: classpath:sql/data.sql
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+#        namespace: dev  # 使用真实的命名空间ID
+#        group: dev
+      config:
+        server-addr: 127.0.0.1:8848
+#        namespace: dev  # 使用相同的命名空间ID
+#        group: dev
+  config:
+    import:
+      - optional:nacos:stock-server.yaml
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.zjljr.common.entity.stock
+
+
+seata:
+  #  enable: true
+  application-id: ${spring.application.name}
+  tx-service-group: ${spring.application.name}-group
+  service:
+    vgroup-mapping:
+      stock-server-group: default
+    group-list:
+      default: 127.0.0.1:8091
+
