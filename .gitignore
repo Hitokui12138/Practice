@@ -12,3 +12,8 @@
 /10.Python/demo
 /02.Java/playground
 /10.Python/clause_compare
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.log
