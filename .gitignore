@@ -7,7 +7,6 @@
 /13.Go与算法/算法/lc-plugin-template
 /14.Redis/3.Go+Redis/redis_go
 /14.Redis/4.Java+Redis/redis_java
-/02.Java/04.框架/SpringCloud/spring-cloud-alibaba-easy
 /13.Go与算法/4.Go的网络编程/go_gin
 /10.Python/demo
 /02.Java/playground
@@ -17,3 +16,7 @@
 .idea/
 .vscode/
 *.log
+target/
+*.class
+*.jar
+*.war
