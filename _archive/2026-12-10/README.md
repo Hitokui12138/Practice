@@ -120,3 +120,23 @@ git mv _archive/2026-12-10/02.Java/2.Java总结/4.集合框架.md 02.Java/2.Java
 > 校验：`03.SQL` 侧用脚本按「去空白 + 去列表编号 + 转小写」做子串比对 —— 10 篇原文共 **1011 行正文，未覆盖 0 行**，每篇首/中/尾抽查 3 行共 **30/30 命中**；三条既有事实修正（MySQL 8.0.16 起 CHECK 生效 / InnoDB 是 B+ 树聚簇索引 / 例题是 `min(sal)`）均在目标文件中保留。
 >
 > 回滚：`git mv _archive/2026-12-10/03.SQL/1.课程笔记/0815_常用关键字,子查询.md 03.SQL/` 这类单篇搬回即可（目录结构已不同，按需重建）。
+
+---
+
+## 第八批（同日）：Spring / MyBatis 课程版与八股版合并
+
+| 合并目标 | 行数 | 来源 |
+|---|---|---|
+| `02.Java/04.框架/Spring/01.Spring核心.md` | 1185 | `0905 Spring.md`（手写 IoC）、`0915 动态代理 AOP与事务.md`、`0918` 前半、`1.Spring，AOP，异常，事务.md` |
+| `02.Java/04.框架/Spring/02.SpringMVC.md` | 1152 | `0907_Maven,RequestMapping.md`、`0908 MVC原理.md`（含附一/附二）、`0918` 后半 |
+| `02.Java/04.框架/Spring/03.SpringBoot.md` | 152 | `2.SpringBoot，starter.md` |
+| `02.Java/04.框架/Spring/99.补充问答.md` | 20 | `Spring/补充问答.md` |
+| `02.Java/04.框架/MyBatis/01.MyBatis核心.md` | 278 | `0906 MyBaits.md`、`0914`（typeAliasesPackage） |
+| `02.Java/04.框架/MyBatis/02.Mapper与动态SQL.md` | 838 | `0909 Mapper专题.md`、`0909.md`、`0911 分页插件 动态SQL.md`、`0914` |
+| `02.Java/04.框架/MyBatis/03.批量与增删改.md` | 258 | `0909*`、`0913 批量删除.md`、`0914` |
+| `02.Java/04.框架/MyBatis/99.补充问答.md` | 39 | `MyBatis/补充问答.md` + 缺口汇总 |
+
+- 全部源文件 `git mv` 归档，Spring 8 篇为 R100（内容零改动）
+- 覆盖校验：Spring 源 1707 有效行未覆盖 3 行（全是 YAML front matter）；MyBatis 源 860 行未覆盖 5 行（元数据）
+- 两版冲突处已就地标注（IoC/DI 定义、`@ControllerAdvice` 作用域等），原文均保留
+- `SSM课程/` 剩余 5 篇 + `5.SSM2/`（Maven / SSM 整合手顺 / Bootstrap 上传 / Git / 0920）暂未归类
