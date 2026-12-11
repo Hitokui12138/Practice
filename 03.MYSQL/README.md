@@ -10,7 +10,7 @@ MySQL / SQL 笔记的**唯一目录**。原来是两套平行的东西：`03.SQL
 | [`01.基础语法.md`](01.基础语法.md) | SELECT 全家桶：JOIN 五种与笛卡尔积、聚合函数与 GROUP BY、SQL 执行顺序、子查询（单行/多行/多列/NOT IN 的 NULL 坑/FROM 子查询）、相关子查询与 EXISTS、UNION、比较运算符与 LIKE、CASE WHEN、时间计算、留存率例题 | 0814、0815、0816、SQL总结、直播课/1、直播课/3 |
 | [`02.约束与表操作.md`](02.约束与表操作.md) | SQL 语句分类（DML/DDL/DCL）、增删改查与复制表、DROP/DELETE/TRUNCATE 对照、六种约束、视图、触发器、三大范式、MySQL 存储过程与自定义函数、自增（`auto_increment` / `SEQUENCE` / `GUID()`）、全局变量 | 0814、0817、0818、SQL总结 |
 | [`03.函数与分页.md`](03.函数与分页.md) | 常用函数在两边（MySQL / Oracle）的差异（SUBSTR、NVL/IFNULL、拼接、取时间、格式化、时间计算）、Oracle 字符串/数值/日期函数与显式转换、两种分页（`LIMIT` 与 `ROWNUM` 三层）、窗口函数三种排名、Oracle 分级查询 `START WITH ... CONNECT BY` | 0814、0816、0818 |
-| [`04.索引与B+树.md`](04.索引与B+树.md) | 索引是什么、建/删/查语法、分类（主键/聚簇、二级/非聚簇、唯一、普通、前缀）、回表、覆盖索引、联合索引与最左前缀（三个情境题）、该建/不该建索引的列、SQL 优化清单、调优工具、树的结构演进（二叉树→AVL→红黑→B→B+→哈希/位图） | 0817、直播课/1、直播课/2 + 旧 `02.Java/05.数据库/1.索引，B+树.md` |
+| [`04.索引与B+树.md`](04.索引与B+树.md) | 索引是什么、建/删/查语法、分类（主键/聚簇、二级/非聚簇、普通、唯一、前缀，含叶子节点对比举例）、回表、覆盖索引、联合索引与最左前缀、该建/不该建索引的列、**索引失效六种场景**、**EXPLAIN 逐列（test 库实测）**、SQL 优化清单、**慢查询日志**、树的结构演进（二叉树→AVL→红黑→B→B+→哈希/位图） | 0817、直播课/1、直播课/2 + 旧 `02.Java/05.数据库/1.索引，B+树.md` |
 | [`05.事务与锁.md`](05.事务与锁.md) | 事务定义与 `@@autocommit`、事务起止、ACID、脏读/不可重复读/幻读、四种隔离级别与 MySQL/Oracle 默认值、速记表（每个级别解决了什么）、InnoDB 加锁行为、Oracle 行锁/表锁/`SELECT ... FOR UPDATE`/`CURRENT OF` | 0817、0821、直播课/1 + 旧 `3.事务.md` |
 | [`06.日志.md`](06.日志.md) | redo log / binlog / undo log 各自记什么、归属哪一层、干什么用，一张三者对照表 | 旧 `02.Java/05.数据库/2.日志.md` |
 | [`07.PL与游标.md`](07.PL与游标.md) | PL/SQL 块（匿名/有名）、变量与 `%type`/`%rowtype`、IF 与三种循环、游标（隐式属性、显式四步、FOR 循环、有参游标）、静态/动态游标与 `SYS_REFCURSOR`、异常（预定义/非预定义/`PRAGMA exception_init`）、Oracle 存储过程与参数方向 | 0821 |
@@ -38,7 +38,7 @@ MySQL / SQL 笔记的**唯一目录**。原来是两套平行的东西：`03.SQL
 
 ## 已知缺口（面试高频，笔记里还没有）
 
-1. **索引失效的六种场景**、`EXPLAIN` 逐列（`type` / `key_len` / `rows` / `Extra`）、索引下推 ICP、慢查询日志 `slow_query_log`
+1. **索引**：失效六种、`EXPLAIN` 逐列（12-11 已补）✅；仍缺 `key_len` 计算公式、`filtered`、ICP 展开、深分页优化、`pt-query-digest` 实际命令
 2. **MVCC 三组件**（`DB_TRX_ID` / `DB_ROLL_PTR` / undo 版本链）、**ReadView 四个字段与可见性判断**
 3. **间隙锁 / Next-Key 锁的范围怎么算**、意向锁、死锁定位（`show engine innodb status`）
 4. **两阶段提交**与刷盘参数（`innodb_flush_log_at_trx_commit`、`sync_binlog`）
