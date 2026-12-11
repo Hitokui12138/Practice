@@ -140,3 +140,16 @@ git mv _archive/2026-12-10/02.Java/2.Java总结/4.集合框架.md 02.Java/2.Java
 - 覆盖校验：Spring 源 1707 有效行未覆盖 3 行（全是 YAML front matter）；MyBatis 源 860 行未覆盖 5 行（元数据）
 - 两版冲突处已就地标注（IoC/DI 定义、`@ControllerAdvice` 作用域等），原文均保留
 - `SSM课程/` 剩余 5 篇 + `5.SSM2/`（Maven / SSM 整合手顺 / Bootstrap 上传 / Git / 0920）暂未归类
+
+## 第九批（同日）：测试笔记合并（7 → 3 篇 + Mockito）
+
+| 合并目标 | 行数 | 来源 |
+|---|---|---|
+| `02.Java/01.语言基础/测试/01.JUnit基础.md` | 92 | `1.md`（JavaUnit 版）、`1.基本用法.md`（JUnit 课程版） |
+| `02.Java/01.语言基础/测试/02.注解与断言.md` | 132 | `2.注解.md`、`2.Assert.md`、`3.异常,超时,参数测试.md` |
+| `02.Java/01.语言基础/测试/03.SpringBootTest与MockMVC.md` | 115 | `3.SpringBootTest.md`、`4.MockMVC测试控制层.md` |
+| `02.Java/01.语言基础/测试/04.Mockito.md` | 124 | 原 `5.Mockito.md`（重编号，内容来自 11.java工作） |
+
+- 本批是**重写式合并**（按主题重排、统一术语），不做逐行覆盖校验；已人工逐条对照原文，确保知识点无遗漏
+- 关键修正：原文混用 JUnit 4（`@Before/@BeforeClass`）与 JUnit 5（`@Test`+jupiter 导入），已补「版本对照表」并标注混用不生效
+- 其他笔误：`excepted`→`expected`、`assertEqeals`→`assertEquals`、`vetify`→`verify`、`MockMvcRequestBuilters`→`MockMvcRequestBuilders`、`webEnviroment`→`webEnvironment`、`this.input`→`input1`

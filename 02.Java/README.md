@@ -6,7 +6,7 @@
 |---|---|---|
 | `00.考纲地图.md` | **入口**：35 个主题 × A/B/C/空 + 现有笔记路径 + 下一步 + 自测题 | 1 |
 | `00.复习重点.md` | 阶段复习的优先级清单 | 1 |
-| `01.语言基础/` | 概念、集合、IO + `测试/`（JUnit5 / MockMVC / SpringBootTest / Mockito，8 篇） | 11 |
+| `01.语言基础/` | 概念、集合、IO + `测试/`（JUnit基础 / 注解与断言 / SpringBootTest与MockMVC / Mockito，4 篇合并稿） | 7 |
 | `02.JVM/` | JVM 专题（内存/对象/GC 占位，见考纲地图补全计划） | 1 |
 | `03.并发/` | 线程基础、锁与 AQS、原子类、线程池、JUC、异步编程 | 9 |
 | `04.框架/` | Spring（核心/MVC/Boot 三篇合并稿）、MyBatis（三篇合并稿）、SpringBatch、SpringCloud（六件套+demo）、Dubbo&Zookeeper、`SSM课程/`（剩余课程杂项 5 篇） | 33 |
