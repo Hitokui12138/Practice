@@ -12,7 +12,7 @@
 | `02.JVM/` | JVM 专题（内存/对象/GC 占位，见考纲地图补全计划） | 1 |
 | `03.并发/` | 线程基础、锁与 AQS、原子类、线程池、JUC、异步编程 | 9 |
 | `04.框架/` | Spring（核心/MVC/Boot/统一异常与参数校验 四篇）、MyBatis（三篇）、SpringBatch 11、SpringCloud 9、Dubbo&Zookeeper 2、`SSM课程/` 杂项 5 | 34 |
-| `05.数据库/` | 索引与 B+ 树、日志、事务、JdbcTemplate、JPA | 5 |
+| `05.数据库/` | 索引与 B+ 树、日志、事务、JdbcTemplate、JPA、`00.MySQL补全清单.md`（W1–W4 待办） | 6 |
 | `06.缓存/` | Redis 四篇 | 4 |
 | `07.Web基础/` | JDBC、Servlet、GET/POST、Cookie&Session、EL&JSTL、Ajax | 9 |
 | `99.日本认证笔记/` | 银牌 / 金牌（日文认证，**已考过，仅存档**，不参与日常复习） | 27 |
