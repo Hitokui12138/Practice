@@ -91,4 +91,4 @@
         - 数据类型也要求一致
     3. 如果有字段和类型不一样的话,就需要新建一个RowMapper了
 
-![Alt text](image.png)
+![JdbcTemplate 示例](JdbcTemplate-示例.png)
