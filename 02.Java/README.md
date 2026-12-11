@@ -9,8 +9,8 @@
 | `01.语言基础/` | 概念、集合、IO + `测试/`（JUnit基础 / 注解与断言 / SpringBootTest与MockMVC / Mockito，4 篇合并稿） | 7 |
 | `02.JVM/` | JVM 专题（内存/对象/GC 占位，见考纲地图补全计划） | 1 |
 | `03.并发/` | 线程基础、锁与 AQS、原子类、线程池、JUC、异步编程 | 9 |
-| `04.框架/` | Spring（核心/MVC/Boot 三篇合并稿）、MyBatis（三篇合并稿）、SpringBatch、SpringCloud（六件套+demo）、Dubbo&Zookeeper、`SSM课程/`（剩余课程杂项 5 篇） | 33 |
-| `05.数据库/` | 索引与 B+ 树、日志、事务、JdbcTemplate | 4 |
+| `04.框架/` | Spring（核心/MVC/Boot/统一异常与参数校验 四篇）、MyBatis（三篇）、SpringBatch 11、SpringCloud 9、Dubbo&Zookeeper 2、`SSM课程/` 杂项 5 | 34 |
+| `05.数据库/` | 索引与 B+ 树、日志、事务、JdbcTemplate、JPA | 5 |
 | `06.缓存/` | Redis 四篇 | 4 |
 | `07.Web基础/` | JDBC、Servlet、GET/POST、Cookie&Session、EL&JSTL、Ajax | 9 |
 | `99.日本认证笔记/` | 银牌 / 金牌（日文认证，**已考过，仅存档**，不参与日常复习） | 27 |

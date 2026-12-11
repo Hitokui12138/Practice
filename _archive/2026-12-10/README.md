@@ -153,3 +153,18 @@ git mv _archive/2026-12-10/02.Java/2.Java总结/4.集合框架.md 02.Java/2.Java
 - 本批是**重写式合并**（按主题重排、统一术语），不做逐行覆盖校验；已人工逐条对照原文，确保知识点无遗漏
 - 关键修正：原文混用 JUnit 4（`@Before/@BeforeClass`）与 JUnit 5（`@Test`+jupiter 导入），已补「版本对照表」并标注混用不生效
 - 其他笔误：`excepted`→`expected`、`assertEqeals`→`assertEquals`、`vetify`→`verify`、`MockMvcRequestBuilters`→`MockMvcRequestBuilders`、`webEnviroment`→`webEnvironment`、`this.input`→`input1`
+
+## 第十批（同日）：12.FullStack 课程笔记中的四块通用知识
+
+| 目标 | 行数 | 来源（`12.FullStack/2.SpringBoot/`） |
+|---|---|---|
+| `02.Java/04.框架/Spring/03.SpringBoot.md` | 671（原 152） | `1.理论课/` 6 篇（IoC/OCP、条件注解、自动装配原理、启动流程、Jar/War、测试与热部署） |
+| `02.Java/04.框架/Spring/04.统一异常与参数校验.md` | 695（新建） | `2.统一异常处理/` 4 篇 + `3.LomBok参数校验/` 6 篇 |
+| `02.Java/05.数据库/JPA.md` | 497（新建） | `4.JPA的用法/` 4 篇 |
+| `19.MQ/延迟消息队列.md` | 374 | `13.延迟消息队列/` 5 篇 + 原 `RabbitMQ/2.进阶/2.延迟消息.md` 空壳 |
+| `14.Redis/1.Redis/5.键空间通知.md` | 9 | 指引页，正文在 19.MQ 篇 |
+
+- 17 个源文件 `git mv` 归档；`12.FullStack` 保留 54 篇（优惠券/订单/分类SKU/ORM分页/JSON泛型/小程序/Vue3 等项目实战）
+- 修正 30+ 处笔误（`@ConditionOnProperty`→`@ConditionalOnProperty`、`@ResponseBody(code)`→`@ResponseStatus`、`LomBok`→`Lombok`、`@PathVaribale` 等）
+- 事实修正：Redis `notify-keyspace-events` 的 `E` 是 keyevent、`K` 才是 keyspace（原文写反会导致订阅不到）
+- 两处需你拍板：`@Valid`/`@Validated` 原文说反已按标准改正；`javax.*` 是 Boot 2，Boot 3 要用 `jakarta.*`
