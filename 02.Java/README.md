@@ -9,7 +9,7 @@
 | `00.补全路线图.md` | **补什么**：6 个待补主题 × 知识点清单 × 自测题 | 1 |
 | `00.学习计划.md` | **什么时候学**：每周 4–5h × 28 周排期、里程碑、复盘模板 | 1 |
 | `01.语言基础/` | 概念、集合、IO + `测试/`（JUnit基础 / 注解与断言 / SpringBootTest与MockMVC / Mockito，4 篇合并稿） | 7 |
-| `02.JVM/` | JVM 专题（内存/对象/GC 占位，见考纲地图补全计划） | 1 |
+| `02.JVM/` | JVM 专题（内存/对象已有；GC 待补，见 `00.JVM补全清单.md` 的 20 条 topic） | 2 |
 | `03.并发/` | 线程基础、锁与 AQS、原子类、线程池、JUC、异步编程 | 9 |
 | `04.框架/` | Spring（核心/MVC/Boot/统一异常与参数校验 四篇）、MyBatis（三篇）、SpringBatch 11、SpringCloud 9、Dubbo&Zookeeper 2、`SSM课程/` 杂项 5 | 34 |
 | `05.数据库连接/` | JdbcTemplate、JPA（Java 侧的持久化 API；MySQL 本身的索引/事务/日志已迁到 `03.MYSQL/`） | 3 |
