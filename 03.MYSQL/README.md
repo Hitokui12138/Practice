@@ -40,7 +40,7 @@ MySQL / SQL 笔记的**唯一目录**。原来是两套平行的东西：`03.SQL
 
 ## 已知缺口（面试高频，笔记里还没有）
 
-1. **索引**：失效六种、`EXPLAIN` 逐列（12-11 已补）✅；仍缺 `key_len` 计算公式、`filtered`、ICP 展开、深分页优化、`pt-query-digest` 实际命令
+1. **索引**：失效六种、`EXPLAIN` 逐列（含 `key_len` 公式与 `filtered`）、慢查询日志（12-11 已补）✅；仍缺 ICP 展开、深分页优化、`pt-query-digest` 实际命令
 2. **MVCC 三组件**（`DB_TRX_ID` / `DB_ROLL_PTR` / undo 版本链）、**ReadView 四个字段与可见性判断**
 3. **间隙锁 / Next-Key 锁的范围怎么算**、意向锁、死锁定位（`show engine innodb status`）
 4. **两阶段提交**与刷盘参数（`innodb_flush_log_at_trx_commit`、`sync_binlog`）
